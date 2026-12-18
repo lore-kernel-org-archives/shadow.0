@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595374;
-	b=YdZC25Ft2EDtSridnI7h6EV16U4V1GXRyv8il+o7SYVTpKEI7ZgCO4WwxWC+C5Omi1iO
-	 ibxaQzCnmEvbMN6oy7lq+ylLQWsvK4cWLiboeLiZIDGMasf6az4U9J7W6pkNY02/9G+DL
-	 qy/xk13NJWR93AY2e5EbyhIP7RmgrOvq2vPriE2AsA9U32Ysem5xeHQcw5bNISD09ItSx
-	 851YeNMWaBQT2RvfuThOVeY/3qlH2Iyug0DjsbJR6VHXIor5riGBrRB0ccIq47fpLoGaQ
-	 JrpQGy1YaCTj82zwQeuCeKDOJeaXugFaLGGUq0pCrY3ZWXrpumG6G8C6ep1ASenuuFA==
+	t=1797605925;
+	b=gKLlk3hPS1FWLI4Cszc/YN427kPL7UTdfIe6Xt9KPM6i0RmCyMYu8m+AW4d8aATccp/l
+	 C5b8AVJsnAo5t9OdLojpOZqa5u+6aasl84lljm08yr8BuDii58E63/wKed8VwuEqOZE3c
+	 1G5ag87pUrvaBCfMAdyO4k4tslzQKl84msH+bc8BhkFXj7p2gNoBpxX1vuQKY68crM0pb
+	 y+C98Ay4CevzhiuEkyep+BUbLrT6Hd/E+G4Vsvj6zCK5btNCruFnAyaZ9K7tx9nID+F0H
+	 dsEhX9qrDF8QDd8seMGZRumpqeGVxGgOf3/YK3IAZdOm9Hoh5nx4iMEX+sosh8uJ8Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605925;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=uP+etqN5xS1kfEGM1lUhwpM3EZ0hC7tMa9i46jKq7no=;
-	b=ErnNZuC7zoP1fZbsFrDXNo25vO7lChbi/FL4EzXArCek89+uReiExX6vFiDJd0Mw5Lm/
-	 lXCl93VmqO+K++uTx2Nnva+9rnyESQlm5mPSUuspnduF41/uv8rbwmrrDGke+BG6MO1ms
-	 1g8fGADq+NlzfXKO76g+5AZRctvNMJ5Wa5voqPPbuKODLFtNcfH6htS+8irPfYveRC/0g
-	 UFosPpWcs1MPYCk6SnnIsN6gFzJtroHM9ZfL3v6+fs8x8xfG9+raFUumrnXMsvzuNlW5G
-	 hfdeVR9JE2EF7+SFm5aHMyQZxj7SBIzj7m+WruRboJpBMcuulJPaaES2UFk0gMlGQhg==
+	bh=jhEWEj80ZuhxzqweOOCwiICXefJQaUivSBMq2y2HalE=;
+	b=jGiTfnb9kaAvhVIs9oloyIMMWnbxm6CuWE1sL1YFvI780Y2IsIWtEcCftXjmC7s728nU
+	 QdnvZcIp0R/m6F73gzi2vONydKZgQTjS/P3kKJjZJMdJWw5HhTmtxsm7dYGSKQGphz5Bt
+	 AZ4HTBWVbeAHqkG9ptvXy0JJ/X7IUg3Z9MUaf5AaWtBnEvjKs/kEBPb8+ugXccXvG7wOL
+	 yRM9edx4mGHI0hHRwfnGIm24xfBQGars8ZS/oprr55hMp6w3pT1hbU1qNqyw3eqYlqWQC
+	 7PAVFzv4aQD7CofHR+UdbH0CKN+14oJdXi323bhQnnUzEXGAq142Yx+Qy7WZmrWo/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEtNDYnB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv3zNT9I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53157606A683
-	for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 12:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85DC606A32D
+	for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 14:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEtNDYnB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572AE1F000D9;
-	Fri, 18 Dec 2026 12:02:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv3zNT9I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD091F000DB;
+	Fri, 18 Dec 2026 14:58:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595374;
-	bh=uP+etqN5xS1kfEGM1lUhwpM3EZ0hC7tMa9i46jKq7no=;
+	s=k20260515; t=1797605925;
+	bh=jhEWEj80ZuhxzqweOOCwiICXefJQaUivSBMq2y2HalE=;
 	h=Date:From:To:Cc:Subject;
-	b=WEtNDYnBlsVXZSMd9I+3GB20v/8QlWpHwj4l7FmggbJNA7Ks0f1wLBSLoC3ZDXChV
-	 HUlQBGi4IkJFLNLGJNd+C8lxQ6gW9WS2WJKB6N7qVh0/YC6UfuoJ5fZR+zGta26VRq
-	 wUKnxB+szhKyKeLgkSoWh1tTkNckUY4UlndcabtOHqimC74cWXkS5rSEJi1TT9yblE
-	 65HewxrdKoIPv26NgDw3c/dRSgRxT2MMcULb0nGudbjFcI0pf4dadUG3jFzGPKAXAL
-	 ew32ZS3HH3/CQ97cInJefjYNZF9g09cPSXZE1oWJ1KpFizTrmmXDf8BdP4Cce7ofRb
-	 BQ/YvxwzjG9EA==
-Date: Fri, 18 Dec 2026 13:02:51 +0100
+	b=hv3zNT9IRVcshgvJeE9uR01yUXkUXYKRvdEGJNMLgUN1BiOkfjViUw88swA2JzRY2
+	 PQvLhZlnckJwdo6da9vKtSa6RN8MPMJ3EYf1t+7Y2nLv6I5sarki5dGkBaO3N7dDTJ
+	 5hRYL0vdu/eZiEXVKN9GCKTaOgdpdxAvHZyt5ZdpAls2X7V7ZV6Oo4MkMSOvfmQY+b
+	 FOd4q867CzznWjFxwlNjQGF+uFsZV3TFTssFqGt3Jtswp86tSqBqSvjVqYX4Sj+Z4w
+	 L0KVwM8lT+/QvlIcm3ZP0ewaBeYfVpd17/BFNwHoC84+VQ2LrBFxTqnxIObmm4MESC
+	 RHC83czieARgw==
+Date: Fri, 18 Dec 2026 15:58:41 +0100
 From: Alejandro Colomar <alx+shadow@kernel.org>
-To: shadow@lists.linux.dev
-Cc: ~hallyn/shadow@lists.sr.ht
-Subject: shadow-4.21.0-rc2 pre-release
-Message-ID: <ayUfVZKYHWavkQwB@devuan>
+To: pkg-shadow-devel@alioth-lists.debian.net
+Cc: shadow@lists.linux.dev
+Subject: Upstream shadow mailing list
+Message-ID: <ayVJqY-CSL9b9571@devuan>
 X-Mailing-List: shadow@lists.linux.dev
 List-Id: <shadow.lists.linux.dev>
 List-Post: <mailto:shadow@lists.linux.dev>
@@ -55,41 +55,30 @@ List-Owner: <mailto:shadow+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5n2gdxdb5i3snkrm"
+	protocol="application/pgp-signature"; boundary="g7homfs4otodktw6"
 Content-Disposition: inline
 
 
---5n2gdxdb5i3snkrm
+--g7homfs4otodktw6
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+shadow@kernel.org>
-To: shadow@lists.linux.dev
-Cc: ~hallyn/shadow@lists.sr.ht
-Subject: shadow-4.21.0-rc2 pre-release
-Message-ID: <ayUfVZKYHWavkQwB@devuan>
+To: pkg-shadow-devel@alioth-lists.debian.net
+Cc: shadow@lists.linux.dev
+Subject: Upstream shadow mailing list
+Message-ID: <ayVJqY-CSL9b9571@devuan>
 MIME-Version: 1.0
 
-Gidday!
+Hi!
 
-A pre-release is available:
+<shadow@lists.linux.dev> is the new mailing list for the upstream shadow
+project.  I guess the alioth list will continue to be used by the Debian
+downstream package.
 
-	shadow-4.21.0-rc2 - shadow utils
-
-Tarball download:
-<https://github.com/shadow-maint/shadow/releases/tag/4.21.0-rc2>
-Git repository:
-<https://github.com/shadow-maint/shadow>
-
-
-And we have a new mailing list:
-
-Address:
-<shadow@lists.linux.dev>
-Archives:
-<https://lore.kernel.org/shadow/>
-List details:
-<https://subspace.kernel.org/lists.linux.dev.html>
+The archives can be found at <https://lore.kernel.org/shadow/>
+More details of the mailin list at <https://subspace.kernel.org/lists.linux=
+=2Edev.html>.
 
 
 Have a lovely day!
@@ -98,24 +87,24 @@ Alex
 --=20
 <https://www.alejandro-colomar.es>
 
---5n2gdxdb5i3snkrm
+--g7homfs4otodktw6
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslIOoACgkQ64mZXMKQ
-wqltORAAuON7G1oyBfsmHG+tg4CISClBB7i7cTbSod4yhPzXEz0ebcWAQR3Gu4B9
-3l/9WWHUzTsbFjUXmLHllBqtDRCnC925CC4hyAOZX0M/FM0QQHBXGLUbdTTBYUhj
-qvfvq4n43adRYVaxWQAd4r2OkMULhkRovDg7clHNeFMGHhz2xg5uK6qGZs1vkh9o
-7U5ZQKHr1k5CxtBvMzNV/Apt9P+GWgwalIwEAW2NzAWMOQHGysltJSxQIGG2v0Nt
-QjVgyLMvY34NyByJ3MEhsf14OhP2Cv1B33epHCRv7fTaNlHi3ISgatsoiVbVj3jM
-8Z22QqItnthIlsuGWMaIA3qovikjjCoTCYuxYxo+6xo6BiilSP2hJ259JJNHXfS9
-9JK3XZvm3vqlksYDyIHYXjHDnlFE4os60MWhf6HcQ1ict/rC7WNl1Bio1APfKxWD
-dO8qS3T0dvZ+RqStu0FC5Ig55yCduiAh136+Hci7GWt8ktF9HCixd7NVIckwI4/M
-YPPamVNdoKiTPInR1RRdhMFcyPbiBkl1rT2MdPDlYvToh2grEcxfA1Yc9xgmy1Ej
-aiOr3FZInrqnclx2O0bHPn8goPKmialWme4Lhwbtr2Bp8bqlnm2ztb8vmFxHXzMR
-PNxgn+xL//CumcadqIhIAeDbtD/O1aoH4LxrFgvTszjpSmWeXsA=
-=+WSG
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslSiEACgkQ64mZXMKQ
+wqkI6BAAkFUr5AUshxjY+5U9BVst7hwG7CmAmCwYGrpEZrvL0R9ZOax86eKVaS7R
+z0NJK0hTJ0jXVSv2+fXdxIzagSia5qFUonu6WvuVaUXx24o2IPotpA3k2407bxNL
+RCtfXWAKvgoXBogpDHk+3n2pXtb3wtUUW+t3lZvGwcN6EGau1Prifx2X806w1IXb
+L4erjWzqZiWnWGuKUiaIw6+Hbzfm1tLa7K2eBblyzUWCIUwy2fsTPD1kEb2FUKsZ
+r7oM57dHoPfW7nan1S4lpEfAUJO2UavZiQMdX+oZTvEXK6Bbe7dpxxKGnXSWDz6x
+TZZxGrA3VXNhHucJ4H4H4I1X3xp+dugeOvqWBOY/3OWYRtCnKqvHQlWtsdi18h02
+YvxgEKmFISyAGCnad3yHU3Ll8qeF50dfFt2+ndSiCOXq9NZABIKPYqBiQaQHYlqf
+I4q2++zyk65u/iMAY1U7kyig0UVJ8nixY+SP293XQv9ARnl20qaLGGt9M//s6eKl
+1Brp2u6RqBjMKIvmSRjTD+HAJH1O8TgJ84mA/ZXx+ZbIzbXdENyoYfREhNnV9qwX
+3KyiIInphIAUrMw7qAPRoNNSprcPP1HjOYMzHml0Te5N7eUfQswvITz15ldUeW7f
+SvrqiQqjAXjbBMDEUezhNbCBtMXKc9UGKI6Cmn9kBHwA6P40cO4=
+=qnIw
 -----END PGP SIGNATURE-----
 
---5n2gdxdb5i3snkrm--
+--g7homfs4otodktw6--
