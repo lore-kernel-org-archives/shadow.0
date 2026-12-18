@@ -1,50 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.216.4.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605925;
-	b=gKLlk3hPS1FWLI4Cszc/YN427kPL7UTdfIe6Xt9KPM6i0RmCyMYu8m+AW4d8aATccp/l
-	 C5b8AVJsnAo5t9OdLojpOZqa5u+6aasl84lljm08yr8BuDii58E63/wKed8VwuEqOZE3c
-	 1G5ag87pUrvaBCfMAdyO4k4tslzQKl84msH+bc8BhkFXj7p2gNoBpxX1vuQKY68crM0pb
-	 y+C98Ay4CevzhiuEkyep+BUbLrT6Hd/E+G4Vsvj6zCK5btNCruFnAyaZ9K7tx9nID+F0H
-	 dsEhX9qrDF8QDd8seMGZRumpqeGVxGgOf3/YK3IAZdOm9Hoh5nx4iMEX+sosh8uJ8Hg==
+	t=1797614872;
+	b=VU+vlJZVLRq7uY5QkHitSEOFLxUqdFwXMuiifv0h2j2n+NhJlJUWKw9+q+Jlv6N2Utcy
+	 HTswmeic3BXr6E5SVtB5voi5mcA1X9ja8JTaaR38xiO1WgDsI9rdhaX56+NY0Mnx8qvwu
+	 SVskXeR9/07KmUrQ0/4Zy9+zswMhbltSl/7JycAdOGCH1f0BopkYwMzY02rAy9RPX66W2
+	 Rt0euUrwenP9bFG1rnoOvYHq+XwuSQ58tU5h0f4AzxtunbpcaytlfG3unzmsJGpnJ76tf
+	 XUtfJ2aaJPrs2XREi5yTWKp1dlyHahOfFFmvbs7jbU1XEOL+GojqGGRMC/9qtJuYWyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605925;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jhEWEj80ZuhxzqweOOCwiICXefJQaUivSBMq2y2HalE=;
-	b=jGiTfnb9kaAvhVIs9oloyIMMWnbxm6CuWE1sL1YFvI780Y2IsIWtEcCftXjmC7s728nU
-	 QdnvZcIp0R/m6F73gzi2vONydKZgQTjS/P3kKJjZJMdJWw5HhTmtxsm7dYGSKQGphz5Bt
-	 AZ4HTBWVbeAHqkG9ptvXy0JJ/X7IUg3Z9MUaf5AaWtBnEvjKs/kEBPb8+ugXccXvG7wOL
-	 yRM9edx4mGHI0hHRwfnGIm24xfBQGars8ZS/oprr55hMp6w3pT1hbU1qNqyw3eqYlqWQC
-	 7PAVFzv4aQD7CofHR+UdbH0CKN+14oJdXi323bhQnnUzEXGAq142Yx+Qy7WZmrWo/xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614872;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=Hb2QKAH+1ZmiZ1DMrtW7g5qI/Vw5qyhg23TkfcTc4FA=;
+	b=38nGS/tq4eqv0MndTckokdM+IjyrMRJS9IMGWCd/v/vxZLNri2uUnZWq+OkdOVmUELgB
+	 GVVSOp5ku6vK0wcfMjXtaZWwKTH2vRBxM5wT5sBEQTRMACW3rJSF5+lgViyKQKWxosNlg
+	 oO6MZUzn4aD2ijjvOhZl6gLXXnlGpFdIHIGqeQ/abYcj6gRUjW3AUbZBRQOGvP6su2TMO
+	 sP7ycZxQqiPJkHD7eOlHF2uB+LzKQz7X2bI2mdz7xr71GQ/XkZf5nRNKRLAEAhuMJSL9W
+	 smeoPqxQXAJ7rnVjQo8Pw1sRoGqG+0QoYBLkg6YHaxQ7yAo+jrEbZoNvIupNKrhYrwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv3zNT9I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gnome.org;
+	spf=pass smtp.mailfrom=gnome.org;
+	dkim=pass header.d=gnome.org header.i=@gnome.org header.a=rsa-sha256 header.s=202612 header.b=VJu5RDPk;
+	arc=none smtp.remote-ip=44.216.4.43
+Received: from smtp.gnome.org (smtp.gnome.org [44.216.4.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85DC606A32D
-	for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 14:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD03606A32D
+	for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 17:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD03606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=gnome.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnome.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv3zNT9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD091F000DB;
-	Fri, 18 Dec 2026 14:58:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605925;
-	bh=jhEWEj80ZuhxzqweOOCwiICXefJQaUivSBMq2y2HalE=;
-	h=Date:From:To:Cc:Subject;
-	b=hv3zNT9IRVcshgvJeE9uR01yUXkUXYKRvdEGJNMLgUN1BiOkfjViUw88swA2JzRY2
-	 PQvLhZlnckJwdo6da9vKtSa6RN8MPMJ3EYf1t+7Y2nLv6I5sarki5dGkBaO3N7dDTJ
-	 5hRYL0vdu/eZiEXVKN9GCKTaOgdpdxAvHZyt5ZdpAls2X7V7ZV6Oo4MkMSOvfmQY+b
-	 FOd4q867CzznWjFxwlNjQGF+uFsZV3TFTssFqGt3Jtswp86tSqBqSvjVqYX4Sj+Z4w
-	 L0KVwM8lT+/QvlIcm3ZP0ewaBeYfVpd17/BFNwHoC84+VQ2LrBFxTqnxIObmm4MESC
-	 RHC83czieARgw==
-Date: Fri, 18 Dec 2026 15:58:41 +0100
-From: Alejandro Colomar <alx+shadow@kernel.org>
-To: pkg-shadow-devel@alioth-lists.debian.net
-Cc: shadow@lists.linux.dev
-Subject: Upstream shadow mailing list
-Message-ID: <ayVJqY-CSL9b9571@devuan>
+	dkim=pass (2048-bit key) header.d=gnome.org header.i=@gnome.org header.a=rsa-sha256 header.s=202612 header.b=VJu5RDPk
+Received: from mail-pl1-f182.google.com (unknown [209.85.214.182])
+	by smtp.gnome.org (Postfix) with ESMTPSA id DAE321096803A
+	for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 17:27:50 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.gnome.org DAE321096803A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gnome.org; s=202612;
+	t=1797614871; bh=Hb2QKAH+1ZmiZ1DMrtW7g5qI/Vw5qyhg23TkfcTc4FA=;
+	h=From:Date:Subject:To:From;
+	b=VJu5RDPkm2++lwWMouhhtRwcBHcaw7BKrbGFlJgSRAueMVCoZgrE8DjCzRk7ZZSpw
+	 ll8BjxsGxSvUdNY0WNdfxtoFida5EgRDIJULtslsIvDXgMgmim8LRO46iMXfngMv6T
+	 0vwAdGE41bsOPy8QhobpA0t1Hmz7/j9RXHFXvaj2t0mmdibg0S6iWyKDwugSe9OTuL
+	 2IVB/sfFeGYY4H3a0X+hCrYZf0cIqvNBoUZ4bP4lNEW3h9R6lZzz5zWeLPfq99GIwW
+	 cjPQynydjAbxm+BfUoj2XQmDAieC+H4/AT7JhMnLA0GV7p7RWZA09s20WfUFlkZ914
+	 yUrrpLV8xir9w==
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04e3bf46dso15383755ad.2
+        for <shadow@lists.linux.dev>; Fri, 18 Dec 2026 09:27:50 -0800 (PST)
+X-Gm-Message-State: AB4q+uFlACOOx5JBddt6x6r0MUylty4iitxvoDZ6KvK05H3d1aoh4Vo7
+	Lt9zBs+pPhbqUoyfOvOYZ/AxJnJqlrUC+GHFEGgot0lwXZIVYrl7XvGoBz2b7csQZsibSlHyYo+
+	F65tnI9qDrXpGYKr95dOblh4Km96W/Kc=
+X-Received: by 2002:a17:903:3245:b0:2ef:cf8a:622f with SMTP id
+ d9443c01a7336-2f548b6ea15mr58837865ad.17.1797614869127; Fri, 18 Dec 2026
+ 09:27:49 -0800 (PST)
 X-Mailing-List: shadow@lists.linux.dev
 List-Id: <shadow.lists.linux.dev>
 List-Post: <mailto:shadow@lists.linux.dev>
@@ -54,57 +64,49 @@ List-Unsubscribe: <mailto:shadow+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:shadow+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="g7homfs4otodktw6"
-Content-Disposition: inline
+From: Rafael Fontenelle <rafaelff@gnome.org>
+Date: Fri, 18 Dec 2026 14:27:10 -0300
+X-Gmail-Original-Message-ID: <CAFPa+S=2qKUgvT07b1UZ=UErjLH_iHDdo5=hpsF_47DKBpS3tQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ps3HT1fy58zVUcaRKShthEbjtqC0UxFjlt_9JmTMZm7M7K3nRRjrRUJbg
+Message-ID: <CAFPa+S=2qKUgvT07b1UZ=UErjLH_iHDdo5=hpsF_47DKBpS3tQ@mail.gmail.com>
+Subject: Question about shadow's man pages translation
+To: shadow@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+Hello,
 
---g7homfs4otodktw6
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+shadow@kernel.org>
-To: pkg-shadow-devel@alioth-lists.debian.net
-Cc: shadow@lists.linux.dev
-Subject: Upstream shadow mailing list
-Message-ID: <ayVJqY-CSL9b9571@devuan>
-MIME-Version: 1.0
+I'm working on the Brazilian Portuguese translation of the shadow-man
+domain from the Translation Project
+(https://translationproject.org/domain/shadow-man.html), and a couple
+of questions came up.
 
-Hi!
+## Build translated man pages
 
-<shadow@lists.linux.dev> is the new mailing list for the upstream shadow
-project.  I guess the alioth list will continue to be used by the Debian
-downstream package.
+I see there is a man/pt_BR directory, an awesome job done about 20
+years ago. I'm working on putting the translation (updating,
+obviously) in a PO file to generate the man pages from it. I enabled
+pt_BR in man/po/LINGUAS and created man/po/pt_BR.po, but I failing to
+figure out how to build pt_BR man pages.
 
-The archives can be found at <https://lore.kernel.org/shadow/>
-More details of the mailin list at <https://subspace.kernel.org/lists.linux=
-=2Edev.html>.
+Can I have some instructions on how to build the translated man pages?
 
+## List of man pages in languages' Makefile.am
 
-Have a lovely day!
-Alex
+I noticed the man/<LANG>/Makefile.am lists which man pages will be
+built in a specific <LANG>. The list varies between languages and I
+assume this happens because only man pages reaching a certain
+translation completion percentage in that language are included.
 
---=20
-<https://www.alejandro-colomar.es>
+I noticed that languages that are 100% translated (i.e. 'lv', 'sv' and
+'uk') don't include some existing man pages in their Makefile.am
+(newuidmap.1, newgidmap.1, getsubids.1, subuid.5 and subgid.5). I
+don't know if this was unintentional, so I would like to understand
+the process of including man pages when the translation threshold is
+reached.
 
---g7homfs4otodktw6
-Content-Type: application/pgp-signature; name="signature.asc"
+How does one check if that list if man page needs to be updated? Is
+that a specific script, or a set of commands that shows the
+translation percentage?
 
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslSiEACgkQ64mZXMKQ
-wqkI6BAAkFUr5AUshxjY+5U9BVst7hwG7CmAmCwYGrpEZrvL0R9ZOax86eKVaS7R
-z0NJK0hTJ0jXVSv2+fXdxIzagSia5qFUonu6WvuVaUXx24o2IPotpA3k2407bxNL
-RCtfXWAKvgoXBogpDHk+3n2pXtb3wtUUW+t3lZvGwcN6EGau1Prifx2X806w1IXb
-L4erjWzqZiWnWGuKUiaIw6+Hbzfm1tLa7K2eBblyzUWCIUwy2fsTPD1kEb2FUKsZ
-r7oM57dHoPfW7nan1S4lpEfAUJO2UavZiQMdX+oZTvEXK6Bbe7dpxxKGnXSWDz6x
-TZZxGrA3VXNhHucJ4H4H4I1X3xp+dugeOvqWBOY/3OWYRtCnKqvHQlWtsdi18h02
-YvxgEKmFISyAGCnad3yHU3Ll8qeF50dfFt2+ndSiCOXq9NZABIKPYqBiQaQHYlqf
-I4q2++zyk65u/iMAY1U7kyig0UVJ8nixY+SP293XQv9ARnl20qaLGGt9M//s6eKl
-1Brp2u6RqBjMKIvmSRjTD+HAJH1O8TgJ84mA/ZXx+ZbIzbXdENyoYfREhNnV9qwX
-3KyiIInphIAUrMw7qAPRoNNSprcPP1HjOYMzHml0Te5N7eUfQswvITz15ldUeW7f
-SvrqiQqjAXjbBMDEUezhNbCBtMXKc9UGKI6Cmn9kBHwA6P40cO4=
-=qnIw
------END PGP SIGNATURE-----
-
---g7homfs4otodktw6--
+Best regards,
+Rafael
