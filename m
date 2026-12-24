@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822360;
-	b=OfRvqJ2L0NrOS2UfcMy9cD2ih6dd20C32jIdNT/eLso+UoI/VmNUISVF8G2CfOXnhDiY
-	 Nxl9lD32WjTQs1nAISIJ9m0AdTS62iFT+l51auze/ze34nOnX7mvYm97vv7689tSB+1mn
-	 FMGfBEVJ2BeFxarid2kZEG13QKad8mZVHC8ArbZTNTRJuGO8ft9IeDaO5B6DvmtfdB+GQ
-	 k2p0oEs5UxmfqTswgaB1deGEa7Unri2ml7bLkroiaoi4JU6ElmZcV+imF0BHzbjNigfT/
-	 yoHNQOrjbTuNARgG0ZfwbzVRsZvGoxPEMz/hdAM1hD0JTzMlrmeNwv/FUHsOcH7rZcw==
+	t=1798119528;
+	b=uO+yXKT4sS7YldIagzj5/vq3ryftlpPHZRDCmXRAFFGg3jLIM3p8M4m/Nt0lpQrqjHkY
+	 YYH5a0smik+5rahANe3AshP1tZjfE0s3K2zVDNVCnrHyyBYS5i6VleZdU3eamsB6GBhpt
+	 nHGq9AW6bqxANwj0VO3Ocfu87nMAMiCWyYcadVk0PSsFAKxnLxOlqRIf5IrFLzOwaRZcn
+	 6OPneYkZJWym/+IxfRj+6N/r1qBiGEigEodgmIZPXM8Fp/BP+Gf6eC3dvPVloqD7NdaxQ
+	 XT6tm+6SMYspplnX34ps0IZY0pQrsq1LQKUWTANs8zT818iKzWx3Jp4W3CxTiykyNkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822360;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gGVATaaeW4hM8R1qjd+4fktVZx90dcwTOXVdTJy56TQ=;
-	b=KafzH43xcu6u0/wX/+waQivPEM7ygDVOod/lNHvW4epzl6vtgvx932V9Mxfz6p7/cASM
-	 MCGYyaVCKIsYNtsRSsTCyKaDLx0A5cnKNFMYxIJj9dBi9NoSjAwvJvGJdraoDgAaQx/vv
-	 HwX8kn/QapZV6ggV+5rSPEFrflHN8rk8QckndlN64fuTLA7S/IuUf0g6SHv/CWaDO1tU2
-	 Hxl8uhoUZdJDHyQE/oaxibeUN2oy8bhqSjGEF13VTr83/AI1tv72FusKLkG1Xn0TuIpXD
-	 b8opQbxT6tefvZCry6TGFugUECQGmwAD1gUae7tbsuHTcbAfE9VCkqahYNvi1TReiYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119528;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=K0XBKecuc8oNk/ugJMRWyJcnLGVR/qIgLFPVgTVRZQY=;
+	b=dAAkrYASNBp8eXRct49or19fOFRsMDQgbrXRStU2FweVsR4bRtQ90G7erRrXI/qQrmKM
+	 gEf5zSZBhTW2ZzS4vIrPu97q/KC9bL5/87Hwbi5tj0LZfaUbXE57/o//kJAKPEQKiQQzH
+	 LXZ0Jl1JBNB0oLZ8C19OGm++UxD+BnCtimjVN/HV/VmbnpnI2MwKCZEGvCPYT2O2EDBs/
+	 CkXyEyVFj+wSvvjp/Gkqdk/twM3uNUaMknjvWstgNbnWGU9Oj4lXVgP6Vmxtk82GLmcxv
+	 YG8QN2xdQU6mLosalgj1L6dWWnMMsq66jQi9rzrA5ZSlpBcRHckuaRrRYVmJ/f/c7Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=r81ok6JF;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cemCLK92;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FCE606A31A
-	for <shadow@lists.linux.dev>; Mon, 21 Dec 2026 03:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FCE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24473606A689
+	for <shadow@lists.linux.dev>; Thu, 24 Dec 2026 13:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=r81ok6JF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797822357; bh=RHX/g8Sdn2j5ydKZjv2SLjhrl9upiXTR6BlS1xzUTPY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=r81ok6JFP1sX9nCDPOQM9wRf5Z20yBBHtvXNuqnQiBGpHiSfmi7jh+suIe0bcr1a2
-	 W5ao+Evr7tt4XkWlHNF4PKMPgUgv01En40aMT39lY3SdXjw7CdxSrqZnqolfCzjvdz
-	 NKq7/TI5ja5wd9ATrD+bqBYbM8anmekKFHbQb1VH2bBzZ4mmmJP6pq+i92APiY/yn7
-	 OzXeMMGA9Wai9BS7zg5BRAE7HFpw55BZ4upooh1J2dI4+Xf+IbWsomZ4OF1E0LdP0r
-	 PzPxLVPEH1zbA+G2/OOAKo8SqL1zwroD6AxXXyB0bQxm8wUHnd50TbjcMGuXGRybrw
-	 xFxWM85VIx2ig==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 76E089C4; Sun, 20 Dec 2026 21:05:57 -0600 (CST)
-Date: Sun, 20 Dec 2026 21:05:57 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Alejandro Colomar <alx+shadow@kernel.org>
-Cc: Rafael Fontenelle <rafaelff@gnome.org>, shadow@lists.linux.dev
-Subject: Re: Question about shadow's man pages translation
-Message-ID: <ayiXlexfg7D4fWRX@hallyn.com>
-References: <CAFPa+S=2qKUgvT07b1UZ=UErjLH_iHDdo5=hpsF_47DKBpS3tQ@mail.gmail.com>
- <ayWo9_BFOz-5Eyya@devuan>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cemCLK92
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52A01F000D9;
+	Thu, 24 Dec 2026 13:38:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798119527;
+	bh=K0XBKecuc8oNk/ugJMRWyJcnLGVR/qIgLFPVgTVRZQY=;
+	h=Date:From:To:Cc:Subject;
+	b=cemCLK92t2/3nX/q0zFBupN/WhgotVbq248LI/zSiGLnt4nC8ntmMYJ/iUYd1v2TZ
+	 qKOlKgclgMtp+8vSCpXQRD4CyO/MSzH4Tlpgt6w/DbeqtZTA3TWXczKvV9KIimH7XD
+	 UndawvX++euc0s1tfexpVRiEeuEQaGao3CkYZqz26D2BFmvVQDU93OeWN22/tCmpUr
+	 dRJFfCq5/cGxbuvdwhp9EJu8VbXRflCN6zkWsCoGnpmzx/t+BxBXEDtKE/o2ypTa3Q
+	 u9syYErEBIqjUhfX3eyX4vKXCIsbzpWE2f6utThCPXnbWeK4PDjbQuYH4q/GPA2fNS
+	 i9cQd5k/7Y/3Q==
+Date: Thu, 24 Dec 2026 14:38:37 +0100
+From: Alejandro Colomar <alx+shadow@kernel.org>
+To: shadow@lists.linux.dev
+Cc: Serge Hallyn <serge@hallyn.com>, Iker Pedrosa <ipedrosa@redhat.com>, 
+	lwn@lwn.net
+Subject: shadow-4.21.0 (Jumping Jack) released
+Message-ID: <ay0eEVbskIcYMOCz@devuan>
 X-Mailing-List: shadow@lists.linux.dev
 List-Id: <shadow.lists.linux.dev>
 List-Post: <mailto:shadow@lists.linux.dev>
@@ -61,38 +55,127 @@ List-Unsubscribe: <mailto:shadow+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:shadow+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zsej6thro7qqsham"
 Content-Disposition: inline
-In-Reply-To: <ayWo9_BFOz-5Eyya@devuan>
 
-On Fri, Dec 18, 2026 at 10:53:38PM +0100, Alejandro Colomar wrote:
-> Hi Rafael,
-> 
-> > Date: 2026-12-18 14:27:10-0300
-> > From: Rafael Fontenelle <rafaelff@gnome.org>
-> >
-> > Hello,
-> > 
-> > I'm working on the Brazilian Portuguese translation of the shadow-man
-> > domain from the Translation Project
-> > (https://translationproject.org/domain/shadow-man.html), and a couple
-> > of questions came up.
-> > 
-> > ## Build translated man pages
-> > 
-> > I see there is a man/pt_BR directory, an awesome job done about 20
-> > years ago. I'm working on putting the translation (updating,
-> > obviously) in a PO file to generate the man pages from it. I enabled
-> > pt_BR in man/po/LINGUAS and created man/po/pt_BR.po, but I failing to
-> > figure out how to build pt_BR man pages.
-> > 
-> > Can I have some instructions on how to build the translated man pages?
-> 
-> I don't know.  The build system has been consistently a mystery to me.
-> I hope someone else can help you.  :)
 
-The following should suffice:
+--zsej6thro7qqsham
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+shadow@kernel.org>
+To: shadow@lists.linux.dev
+Cc: Serge Hallyn <serge@hallyn.com>, Iker Pedrosa <ipedrosa@redhat.com>, 
+	lwn@lwn.net
+Subject: shadow-4.21.0 (Jumping Jack) released
+Message-ID: <ay0eEVbskIcYMOCz@devuan>
+MIME-Version: 1.0
 
-./autogen.sh
-make -C po update-po
-make -C man/po update-po
+Gidday!
+
+We're proud to announce:
+
+	shadow-4.21.0 (Jumping Jack) - shadow utils
+
+
+Tarball download:
+<https://github.com/shadow-maint/shadow/releases/tag/4.21.0>
+Git repository:
+<https://github.com/shadow-maint/shadow>
+
+Thanks to all the contributors to this release (in BCC)!
+
+The release was planned for tomorrow, but we've advanced it one day, as
+the RCs had been very quiet.
+
+
+Have a lovely day!
+Alex
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D NEWS =3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Breaking changes
+~~~~~~~~~~~~~~~~
+
+-  Defaults:
+
+   -  /etc/porttime is now disabled by default
+      See <https://github.com/shadow-maint/shadow/pull/1761>.
+
+Un-deprecations
+~~~~~~~~~~~~~~~
+
+The following features were deprecated, but are now un-deprecated (that
+is, we plan to support them).
+
+-  passwd(1):
+        -k, --keep-tokens
+-  shadow(5):
+        .sp_lstchg
+
+Deprecations
+~~~~~~~~~~~~
+
+New deprecations:
+
+-  /etc/porttime (affects su(1) and login(1))
+
+Sustained deprecations:
+
+-  Password aging:
+
+        chage(1):
+                -I,--inactive (also the interactive version)
+                -M,--maxdays (also the interactive version)
+                -W,--warndays (also the interactive version)
+        passwd(1):
+                -x,--maxdays
+                -i,--inactive
+                -w,--warndays
+        useradd(8):
+                -f,--inactive
+        usermod(8):
+                -f,--inactive
+        login.defs(5):
+                PASS_MAX_DAYS
+                PASS_WARN_AGE
+        /etc/default/useradd:
+                INACTIVE
+        shadow(5):
+                .sp_max
+                .sp_warn
+                .sp_inact
+
+Other
+~~~~~
+
+We changed our mailing list.  Now it's <shadow@lists.linux.dev>.
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--zsej6thro7qqsham
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmstIFcACgkQ64mZXMKQ
+wqkKAw/+PPb+YRCPBkysKNzGLwNrY1uho+fmXINTOyzP9dQWeDWUybIGRpRENyXc
+V3qJWx/xTDN16r/lM1MP9Z52cL6HfSesfyroPW9cpGQJo11xFQTROXLWChj8ykEM
+4hFjGw1NOFRurx0WjStBXnhODOdaU5NYnev8sceLWsgjQLcN2yxSRyxPO83d1QsI
+kkTyDN8H1SqFd8aL14cGrvEVhPbEkNnNpKt08koy2pjXX52B8a0HEGwZE7FWHlgo
+dnUsFOr4GMrBbDP84YIBQAaVIsNkdnXjUxc1pGDLxJKAq5t4p7kB/3u92P6aUPtA
++v8i+RjEiPpB+PO19Un18rTADdOVCoLJYUbNec6Et60ag39DKj4qR29W/a3EMSnd
+nbHMdkXkKVChzy4uRJo9a84O6SjFH5MOjRa1Pueb4mf0UkywTegkyKc0uIxGxmX8
+PYy/h7+pIp9Jo5+MybEmVFbmUCIiHVXcjO0FJmFJYtRYj6zV6XCsXMo3k3RVCDmU
+9BxhRyS7LTFI2PHkrxZw05lZG/vzRrHSAQnPSSwqLdM26GuHiVNhIkzkPSEJAUIO
+xVMA9vbMUmqAbZNVPfCf6N2LpsW6NHDWfwM1RC9JVrj7b2GABFF0CAW05jIAd0ZX
+g0utBl1SkWwahc+Cy4J9NgU5JD0ioO8XKqCuICelIG9C2eWZ9N8=
+=9gxg
+-----END PGP SIGNATURE-----
+
+--zsej6thro7qqsham--
