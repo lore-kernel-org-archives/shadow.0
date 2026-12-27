@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163823;
-	b=ZU8li9FUuaoG1SMy7EusJb9x5xrm7QmKNlDWysfA1NFgezZCfL/v+ChTgXa/PDjiEdJx
-	 N2JfWETQY7ivDU25h+vEGD9QMYGRf5vyMqpFcfY3+CPRESk0l2PxfiQomOxHbGCtjAapL
-	 JWKNQ4/tVI3/iicpMSJCffHuqjLIH66+l7M6904PegE5h7oNsO7mG2aNUJcFCXtpOtyTB
-	 xT9KBQY92E8FqljjsWQ7B0hTuAmKOMS4LCcRQks0rI9PjiFA3qc/aNNnKxzwuStjjPW6J
-	 xmbYP6adztGIFoBdmM0wIo5OSVoZzyKGWyGrLVzVIVMQZPmUZES4ewSk1lBn9avozTg==
+	t=1798371151;
+	b=X5Sf+Zo/vAWy0C6tFw0fcYmPvjsU2uOVmd3wuSoSRIfB9J5Wz8Ia36Y8Dg0VoTHvAuzs
+	 CVuiwX8n4SjmXsipzyxBIFX1N/e40REJKmRw58V/JoJ1wRaN0zv6D0/I8aRf2Nk0JUgpL
+	 v4/9MLR4qfEQDDSmQ6cQm43DJPc15T1E3ryUlz2dzA1Kdj9RNf+5HDEMNKuJJa+BQS22V
+	 tkSU4hPRCmA/RnKNRUMKMDus2WpY8Sxxus2AY344WOxm3Uwt8AUB3/L8DkJD98CQQu6zp
+	 Sj6N/lePLFhueljo6oqtL64FXL3ZWy+HU/Z26ZHhxrYBXZ97DT1RNCzi/uMwL/cu25w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163823;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GdllAMd+dCn6745Rat7Jz4rbWowKWkr7U4bd294aqro=;
-	b=gkJUF+6zL94UMR/GcQfjLyJ9qJTOhJvG+DVp47t1X01q4b9ejPwDvi2qzJJiJUxh3iaj
-	 mhoSzJeIxVN6N13Lpj+9DQV/uGORjSpvwnYL591mGO7mNduUJJewL5slchlaUBiCDhoso
-	 JL9fgRVm/gnrmCQq5814FDbhvBF33nwyzu5A+wLoV+G9sOW7xGi3L+5who56nM3372pIt
-	 Fkcq8M9poFnsm8xAsoS8aqWTgJH9SsL9kZE/eD3fLMTF5wCes0OopxdED2gxvCFPaIukj
-	 VbisjM95QtJKunrB9deJLQEf+NwTHNNNQeXGmyLDi6LzLeCBDgB1g8n0IPG7wZIh9UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798371151;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5s+r3gN8QOkz/JxTOnrR4RxOTtLDtMUfrHHrAChDHOQ=;
+	b=rbXtxeX4zLajgG7G+h/zRIrjwv/Y+8bQEpWfqlwGFxqVoBxgeuJfw64xPTopBk0xjT6m
+	 aLYBOsAZUd9aJviarvKTxb2x1nc8UvY9MoPraSfqzkXwGszyqqN5XLe4DgMO+uu4R+l3P
+	 3FemlvvLC6eY1CNsKewaFBJA5IJ3/m9KPHTz8M1S0HjRCjOr+cCj7rtv9725qabP67iX3
+	 Pe0NhPOQt8MZmJbk6isUbpqa7fAQgK2TbBwtARPC5sWlChNJaKWAP9v7fAGsKkGnQUwFp
+	 DG/0QWpEaiWp0mFGbDkW0xP4Hl8bXZfXMLSBfjaibe153voy8738Tq0QP9r5U5Ll35g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=tmamKru2;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gEKdJZ/B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602D3606A31A
-	for <shadow@lists.linux.dev>; Fri, 25 Dec 2026 01:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 602D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1F6606A31A;
+	Sun, 27 Dec 2026 11:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=tmamKru2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798163819; bh=yTMtbg3wkUPWl4y1ZDJIsJDC1Wj2tYby+TFsx6Xxgis=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=tmamKru2nf8lkwUXJtKPH3b5nI8fw738ZZSw2eJQ6tEwNvBIKADSxS7rbyi5D+POZ
-	 CWufE9RiFBdI/6U+53HkXUHfNetsm+hB3fyme0BD0aYJk56dEqe9aMXi5caHqceTvf
-	 GJk0sdAVb5T+0BxUAa5AZ/XvXa4AY7yj6OkHKFMX0jxeDg6Cvj5QUbBNIIxfUUjijC
-	 /jmZGOz3fB4vpbZcUaH7P+UCFjOlmLC07jrk1weHIsolUDbJq1jA6eRBBL0nOHxogb
-	 zFBT6mouhheNohnCmQRtA51H9Oj0Y+de0ZJ1MZEPNkSEne3xqX3DaKmZ7JoZeQuL9U
-	 8a7OAgRMLKzlw==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id F25833FE; Thu, 24 Dec 2026 19:56:59 -0600 (CST)
-Date: Thu, 24 Dec 2026 19:56:59 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, shadow@lists.linux.dev,
-	libc-alpha@sourceware.org, linux-kernel@vger.kernel.org,
-	lwn@lwn.net
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEKdJZ/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE861F000D9;
+	Sun, 27 Dec 2026 11:32:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798371150;
+	bh=5s+r3gN8QOkz/JxTOnrR4RxOTtLDtMUfrHHrAChDHOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gEKdJZ/BOJSxHjbYnuXXvCuwPiRfFckZ0biEfB7g67SRk4J2OyNe3reMGKNtXNlKH
+	 l48PedJ+NQo/DNKb4kzq+vh0pTyQTfU/9qFXEZtGaJ1Nkj8kT8iJvcpLMvG0BmwqdT
+	 32SUXsafdFNPKIQjvClHftINQ5qguaaj47HmyS1oGyi+TnaDGYiutQPaCMEddHHZXd
+	 w0xO9pleRK4ZGyfiite1dCsph/fqG3s6gJHbDrClNK8Hze2+jYkYZYLVcsTNBHpItR
+	 xTDrQE/7MYi3YiHssFC8hKEqbRHWjkp2XQM/jxll/G1xh764d+9hl8NA5RXjiP7CIS
+	 mt4e6kH3cXYwQ==
+Date: Sun, 27 Dec 2026 12:32:27 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: linux-man@vger.kernel.org, shadow@lists.linux.dev, 
+	libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
 Subject: Re: Linux man-pages project maintenance
-Message-ID: <ay3Na8hSFiYs6Ozf@hallyn.com>
+Message-ID: <azD1PrLaBQIZmMdD@devuan>
 References: <ay2sbs7hA4yy04_x@devuan>
+ <ay3Na8hSFiYs6Ozf@hallyn.com>
 X-Mailing-List: shadow@lists.linux.dev
 List-Id: <shadow.lists.linux.dev>
 List-Post: <mailto:shadow@lists.linux.dev>
@@ -62,68 +57,61 @@ List-Unsubscribe: <mailto:shadow+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:shadow+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qwjkmuxsflhwne6i"
 Content-Disposition: inline
-In-Reply-To: <ay2sbs7hA4yy04_x@devuan>
-
-On Fri, Dec 25, 2026 at 01:08:42AM +0100, Alejandro Colomar wrote:
-> Hi all,
-> 
-> As you may know, I've been maintaining the Linux man-pages project
-> thanks to an agreement with several sponsors that paid me for working on
-> them, for the last 2 years.  That sponsorship agreement came after
-> <https://lwn.net/Articles/989215/>.
-> 
-> That sponsorship started with a quantity on the low end of what I had
-> proposed them, on the idea that companies didn't have time to look for
-> more money, and that it would be increased in the future.  However, not
-> only it has not increased, but it has stayed the same, and inflation has
-> certainly not stayed exactly flag.  Moreover, we've lost some sponsors
-> (from 5 to 3), which results in the total quantity having significantly
-> dropped below reasonable levels.
-> 
-> On top of that, the renewal process takes several months, and I remain
-> uncertain of whether the agreement will be renewed each year.
-> 
-> I was also getting some money from Google (thanks for that!) for
-> improving the safety of the shadow project under the program at
-> <https://bughunters.google.com/about/rules/open-source/patch-rewards-program-rules#open-source-patch-rewards>,
-> but that also seems to have stopped (Google doesn't consider the project
-> in scope for that program anymore).
-> 
-> I thank all of the sponsors for these two years of agreement!  It's been
-> a pleasure to be able to do this work during this time!  Even those who
-> dropped from the agreement, I understand the situation might not be easy
-> for them, so thanks for what they've done!
-> 
-> I'm sorry, but I cannot sustain this work economically any more, and
-> will temporarily and indefinitely stop working on both the Linux
-> man-pages project and the shadow project.
-
-Thanks for all the help along the way, Alex.  And I just downloaded the
-latest man-pages pdf book this morning!
-
-> The Sovereign Tech Agency and other entities have ignored so far my
-> requests to get sponsorship for this work.  The Linux Foundation itself
-> has also not been part of the sponsorship (even thought they've helped
-> deal with the sponsors).
-
-This is honestly weird to me.  The whole internet is abuzz about the
-burnout from open source maintainers.  It seemed like these efforts
-were a great way for these agencies and corporations to help out, and
-I greatly appreciated Google's willingness to support your work in the
-past.  I hope someone steps forward to fill that gap.
-
-> As I did a bit more than 2 years ago, I'll ask again: If any company has
-> interests in the future of the Linux man-pages and/or my work in the
-> shadow project, I'd welcome an offer to sponsor my work here; if so,
-> please let me know.
-> 
-> 
-> Merry Christmas!
-> Alex
-> 
-> -- 
-> <https://www.alejandro-colomar.es>
+In-Reply-To: <ay3Na8hSFiYs6Ozf@hallyn.com>
 
 
+--qwjkmuxsflhwne6i
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: linux-man@vger.kernel.org, shadow@lists.linux.dev, 
+	libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Re: Linux man-pages project maintenance
+Message-ID: <azD1PrLaBQIZmMdD@devuan>
+References: <ay2sbs7hA4yy04_x@devuan>
+ <ay3Na8hSFiYs6Ozf@hallyn.com>
+MIME-Version: 1.0
+In-Reply-To: <ay3Na8hSFiYs6Ozf@hallyn.com>
+
+Hi Serge,
+
+> Date: 2026-12-24 19:56:59-0600
+> From: "Serge E. Hallyn" <serge@hallyn.com>
+>
+> Thanks for all the help along the way, Alex.
+
+It's been a pleasure!  :-)
+
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--qwjkmuxsflhwne6i
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsw90QACgkQ64mZXMKQ
+wql8OQ//bhnc88oWsdRyWbKncc+mmhE+KIUbw4FGY52yy+QXWe1YqHrisoB4VGRE
+Jm7Nf24sR+fTV88XCUJW6umvUeT7Bf8aEgE06KVt1Vs245m2HsYqrMJYmLGJCFg+
+ZHJqOY4VSy/3d8X2qq+yFJbQO4aW8mH2MFuE38Wb9MK5Ftn40jDIsniOLpIQuUlo
+GsSD73UoMcrFiifM/zf8hZnKrCadqpEygfke8QQPDJsp9UF+p7XF9ZDnE12bJMOw
+u2vZRRh5X0aDaiFpHWLc02DtCM8Miv5JFWsiZobMOzT4E+NGEUVq6TpfgnaS2P4J
+gQhJsd90YFm77lS9gPJicohVrapP+ga/O0Uirp0TvJ1Ej1rQksLPY35lbuBKLWVh
+btB+OTIZ+bRSBUXLurkN+JPdPDBU3FANY5/EbuEAevITIjRipIoBqT2KGlaA7NNf
+JK2Gop+jJ778TDANd3BfgDd9yOwPZzQ/HwZnJm8TOxd4f5O2q+heslagA77AbLlm
+e9B5PXjVKqw+ERTPsGyKXYoEDUgOsJlSMhJa7nTO/L7Ks3Af8vrFJDoocFXlfbV8
+N5mM07Dfx0sPZjYB+0UG/SQbeJYJ8zOtopE4+ZHH0fCUS648VA8vejifeBj4Il5S
+uiDDpM2hedahricOibUlCFYy3QLZzk0yGZ/f1iLN8eDu0j3CsFQ=
+=1ouq
+-----END PGP SIGNATURE-----
+
+--qwjkmuxsflhwne6i--
